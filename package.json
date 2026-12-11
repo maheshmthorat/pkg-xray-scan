@@ -1,0 +1,48 @@
+{
+  "name": "@maheshmthorat16/pkg-xray",
+  "version": "0.0.1",
+  "description": "Inspect npm package tarballs and lifecycle scripts for obfuscated payloads, dynamic code execution, and outbound URLs before installing",
+  "keywords": ["npm", "security", "supply-chain", "audit", "postinstall", "tarball", "cli", "malware-detection"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "pkg-xray": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "homepage": "https://github.com/maheshmthorat/pkg-xray#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maheshmthorat/pkg-xray.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maheshmthorat/pkg-xray/issues"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
