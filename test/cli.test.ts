@@ -204,7 +204,7 @@ describe('CLI usage handling', () => {
 
     const ver = makeIo();
     assert.equal(await main(['--version'], ver.io), 0);
-    assert.match(ver.outText.join(''), /pkg-xray 0\.0\.1/);
+    assert.match(ver.outText.join(''), /pkg-xray-scan 0\.0\.1/);
 
     const none = makeIo();
     assert.equal(await main([], none.io), 2);

@@ -1,13 +1,13 @@
-# pkg-xray
+# pkg-xray-scan
 
-[![npm](https://img.shields.io/npm/v/%40maheshmthorat16%2Fpkg-xray)](https://www.npmjs.com/package/@maheshmthorat16/pkg-xray) [![license](https://img.shields.io/npm/l/%40maheshmthorat16%2Fpkg-xray)](https://github.com/maheshmthorat/pkg-xray/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/pkg-xray-scan)](https://www.npmjs.com/package/pkg-xray-scan) [![license](https://img.shields.io/npm/l/pkg-xray-scan)](https://github.com/maheshmthorat/pkg-xray-scan/blob/main/LICENSE)
 
 Inspect what's inside an npm package before you install it.
 
-`npm install <pkg>` automatically executes `preinstall`, `install`, and `postinstall` scripts with your full user permissions — the #1 vector for supply-chain attacks. `pkg-xray` downloads any package tarball (integrity-verified) into an isolated temporary directory **without executing anything**, then statically analyzes lifecycle hooks, bundled files, and registry metadata for obfuscated payloads, dynamic code execution, credential harvesting, and outbound endpoints — and prints a structured risk breakdown before you install.
+`npm install <pkg>` automatically executes `preinstall`, `install`, and `postinstall` scripts with your full user permissions — the #1 vector for supply-chain attacks. `pkg-xray-scan` downloads any package tarball (integrity-verified) into an isolated temporary directory **without executing anything**, then statically analyzes lifecycle hooks, bundled files, and registry metadata for obfuscated payloads, dynamic code execution, credential harvesting, and outbound endpoints — and prints a structured risk breakdown before you install.
 
 ```text
-$ pkg-xray is-odd@3.0.1
+$ pkg-xray-scan is-odd@3.0.1
 is-odd@3.0.1
   Returns true if the given number is odd, and is an integer that does not exceed the JavaScript MAXIMUM_SAFE_INTEGER.
   Tarball 2.7 KB packed · 6.4 KB unpacked · 4 files
@@ -30,23 +30,23 @@ is-odd@3.0.1
 ## Install
 
 ```sh
-npm install -g @maheshmthorat16/pkg-xray        # provides the `pkg-xray` command
-npx -p @maheshmthorat16/pkg-xray pkg-xray <pkg> # or run it without installing
+npm install -g pkg-xray-scan        # provides the `pkg-xray-scan` command
+npx pkg-xray-scan <pkg>             # or run it without installing
 ```
 
-The command is `pkg-xray`: `pkg-xray lodash@4.17.21`, `pkg-xray @scope/pkg@beta`, or several packages at once (`pkg-xray pkg-a pkg-b`). Version specs accept exact versions, dist-tags, and ranges (`^1.2.0`, `~1.2`, `>=1.0.0 <2.0.0`, `1.x`).
+The command is `pkg-xray-scan`: `pkg-xray-scan lodash@4.17.21`, `pkg-xray-scan @scope/pkg@beta`, or several packages at once (`pkg-xray-scan pkg-a pkg-b`). Version specs accept exact versions, dist-tags, and ranges (`^1.2.0`, `~1.2`, `>=1.0.0 <2.0.0`, `1.x`).
 
 ## Quick start
 
 ```sh
-pkg-xray some-pkg                       # latest, default scan scope
-pkg-xray some-pkg@1.2.3 --all-files     # scan every .js/.ts/.sh file in the tarball
-pkg-xray some-pkg --install             # prompt + npm install, only below the risk threshold
-pkg-xray some-pkg --json                # machine-readable report (CI)
-pkg-xray some-pkg --strict              # exit 1 on MEDIUM+ findings
+pkg-xray-scan some-pkg                       # latest, default scan scope
+pkg-xray-scan some-pkg@1.2.3 --all-files     # scan every .js/.ts/.sh file in the tarball
+pkg-xray-scan some-pkg --install             # prompt + npm install, only below the risk threshold
+pkg-xray-scan some-pkg --json                # machine-readable report (CI)
+pkg-xray-scan some-pkg --strict              # exit 1 on MEDIUM+ findings
 ```
 
-By default pkg-xray scans `package.json` lifecycle hooks plus the files they reference and the package entrypoints (`main`/`module`/`bin`/`exports`). `--all-files` widens that to every `.js`/`.mjs`/`.cjs`/`.ts`/`.tsx`/`.jsx`/`.sh`/`.ps1`/`.bat`/`.cmd` file in the tarball. URLs in `README.md` or `package.json` repository metadata are never treated as code endpoints.
+By default pkg-xray-scan scans `package.json` lifecycle hooks plus the files they reference and the package entrypoints (`main`/`module`/`bin`/`exports`). `--all-files` widens that to every `.js`/`.mjs`/`.cjs`/`.ts`/`.tsx`/`.jsx`/`.sh`/`.ps1`/`.bat`/`.cmd` file in the tarball. URLs in `README.md` or `package.json` repository metadata are never treated as code endpoints.
 
 ## Detection rules
 
@@ -100,22 +100,22 @@ Gate installs on the exit code — no extra tooling needed:
 
 ```yaml
 - name: Supply-chain check
-  run: npx -p @maheshmthorat16/pkg-xray pkg-xray some-pkg@1.2.3 --strict
+  run: npx pkg-xray-scan some-pkg@1.2.3 --strict
 ```
 
 Or archive the structured report as a build artifact:
 
 ```yaml
 - name: Supply-chain report
-  run: npx -p @maheshmthorat16/pkg-xray pkg-xray some-pkg@1.2.3 --json --all-files > pkg-xray-report.json
+  run: npx pkg-xray-scan some-pkg@1.2.3 --json --all-files > pkg-xray-scan-report.json
 - uses: actions/upload-artifact@v4
-  with: { name: pkg-xray-report, path: pkg-xray-report.json }
+  with: { name: pkg-xray-scan-report, path: pkg-xray-scan-report.json }
 ```
 
 ## Programmatic API
 
 ```ts
-import { xrayPackage } from '@maheshmthorat16/pkg-xray';
+import { xrayPackage } from 'pkg-xray-scan';
 
 const report = await xrayPackage('some-pkg@^1.2.0', { allFiles: true });
 report.verdict;  // 'SAFE' | 'REVIEW' | 'SUSPICIOUS' | 'CRITICAL'
@@ -153,8 +153,8 @@ Same pattern as the other apps: a plain publish lands on the `latest` dist-tag, 
 ```bash
 npm login                                        # required first — publish returns 404/401 without it
 npm publish --access public                      # dist-tag: latest (default)
-npm dist-tag add @maheshmthorat16/pkg-xray@0.0.1 canary   # secondary tag, same version
-npm view @maheshmthorat16/pkg-xray dist-tags              # verify: { latest: '0.0.1', canary: '0.0.1' }
+npm dist-tag add pkg-xray-scan@0.0.1 canary   # secondary tag, same version
+npm view pkg-xray-scan dist-tags              # verify: { latest: '0.0.1', canary: '0.0.1' }
 ```
 
 ## License

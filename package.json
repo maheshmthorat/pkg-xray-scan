@@ -1,5 +1,5 @@
 {
-  "name": "@maheshmthorat16/pkg-xray",
+  "name": "pkg-xray-scan",
   "version": "0.0.1",
   "description": "Inspect npm package tarballs and lifecycle scripts for obfuscated payloads, dynamic code execution, and outbound URLs before installing",
   "keywords": ["npm", "security", "supply-chain", "audit", "postinstall", "tarball", "cli", "malware-detection"],
@@ -7,7 +7,7 @@
   "type": "module",
   "sideEffects": false,
   "bin": {
-    "pkg-xray": "./dist/cli.js"
+    "pkg-xray-scan": "./dist/cli.js"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -23,13 +23,13 @@
     "dist",
     "README.md"
   ],
-  "homepage": "https://github.com/maheshmthorat/pkg-xray#readme",
+  "homepage": "https://github.com/maheshmthorat/pkg-xray-scan#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maheshmthorat/pkg-xray.git"
+    "url": "git+https://github.com/maheshmthorat/pkg-xray-scan.git"
   },
   "bugs": {
-    "url": "https://github.com/maheshmthorat/pkg-xray/issues"
+    "url": "https://github.com/maheshmthorat/pkg-xray-scan/issues"
   },
   "scripts": {
     "build": "tsup",

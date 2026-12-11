@@ -16,9 +16,9 @@ export interface CliIO {
   install?: (spec: string) => Promise<void>;
 }
 
-const HELP = `pkg-xray — inspect npm tarballs for supply-chain risk before installing
+const HELP = `pkg-xray-scan — inspect npm tarballs for supply-chain risk before installing
 
-Usage: pkg-xray <pkg[@version]> [more pkgs...] [options]
+Usage: pkg-xray-scan <pkg[@version]> [more pkgs...] [options]
 
 Options:
   -i, --install        Prompt and run "npm install <pkg>" when the risk score
@@ -112,7 +112,7 @@ export async function main(argv: string[] = process.argv.slice(2), io: CliIO = {
     values = parsed.values;
     positionals = parsed.positionals;
   } catch (err) {
-    errOut(`pkg-xray: ${err instanceof Error ? err.message : String(err)}\n\n${HELP}`);
+    errOut(`pkg-xray-scan: ${err instanceof Error ? err.message : String(err)}\n\n${HELP}`);
     return 2;
   }
 
@@ -121,7 +121,7 @@ export async function main(argv: string[] = process.argv.slice(2), io: CliIO = {
     return 0;
   }
   if (values.version) {
-    out(`pkg-xray ${pkg.version}`);
+    out(`pkg-xray-scan ${pkg.version}`);
     return 0;
   }
   const specs = positionals.filter(Boolean);
@@ -132,12 +132,12 @@ export async function main(argv: string[] = process.argv.slice(2), io: CliIO = {
 
   const threshold = values.threshold !== undefined ? Number(values.threshold) : 50;
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {
-    errOut('pkg-xray: --threshold must be a number between 0 and 100');
+    errOut('pkg-xray-scan: --threshold must be a number between 0 and 100');
     return 2;
   }
   const timeoutMs = values.timeout !== undefined ? Number(values.timeout) : undefined;
   if (timeoutMs !== undefined && (!Number.isFinite(timeoutMs) || timeoutMs <= 0)) {
-    errOut('pkg-xray: --timeout must be a positive number of milliseconds');
+    errOut('pkg-xray-scan: --timeout must be a positive number of milliseconds');
     return 2;
   }
 
@@ -176,7 +176,7 @@ export async function main(argv: string[] = process.argv.slice(2), io: CliIO = {
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       errors.push({ spec, error: message });
-      if (!json) errOut(`pkg-xray: failed to scan ${spec}: ${message}`);
+      if (!json) errOut(`pkg-xray-scan: failed to scan ${spec}: ${message}`);
       exit = 2;
     }
   }

@@ -38,7 +38,7 @@ export async function xrayPackage(spec: string, options: XrayOptions = {}): Prom
   const buf = await downloadTarball(resolved.tarballUrl, options);
   verifyIntegrity(buf, resolved.manifest.dist);
 
-  const tempDir = await mkdtemp(path.join(os.tmpdir(), 'pkg-xray-'));
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), 'pkg-xray-scan-'));
   try {
     const { files, totalBytes } = await untarBuffer(buf, tempDir, {
       maxTotalBytes: options.maxExtractedBytes,
