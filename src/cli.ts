@@ -37,7 +37,8 @@ Options:
 Exit codes: 0 = no HIGH+ findings · 1 = HIGH/CRITICAL (or MEDIUM+ with
 --strict, or install blocked by policy) · 2 = usage/scan error`;
 
-function useColor(): boolean {
+function useColor(io: CliIO): boolean {
+  if (io.stdout) return false; // captured/programmatic output stays plain, even under FORCE_COLOR
   if (process.env.NO_COLOR !== undefined) return false;
   if (process.env.FORCE_COLOR && process.env.FORCE_COLOR !== '0') return true;
   return process.stdout.isTTY === true;
@@ -154,7 +155,7 @@ export async function main(argv: string[] = process.argv.slice(2), io: CliIO = {
         keepTemp: values['keep-temp'] === true,
       });
       reports.push(report);
-      if (!json) out(formatReport(report, { color: useColor() }));
+      if (!json) out(formatReport(report, { color: useColor(io) }));
       exit = Math.max(exit, exitCodeForReport(report, values.strict === true));
 
       if (values.install === true) {
